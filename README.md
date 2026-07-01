@@ -70,6 +70,24 @@ The package expects Plank Mediable migrations to be installed in the host applic
 
 ## Usage
 
+Initialize the configured knowledge index during deploy:
+
+```bash
+php artisan meilisearch-rag:ensure-index
+```
+
+Initialize only the embedder on another Meilisearch index:
+
+```bash
+php artisan meilisearch-rag:ensure-index task_memory
+```
+
+Override embedder settings when needed:
+
+```bash
+php artisan meilisearch-rag:ensure-index task_memory --embedder=default --dimensions=1536
+```
+
 Store typed text through the command bus:
 
 ```php

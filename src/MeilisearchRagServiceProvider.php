@@ -6,6 +6,7 @@ namespace Performing\MeilisearchRag;
 
 use Illuminate\Support\ServiceProvider;
 use Performing\CommandBus\Facades\CommandBus;
+use Performing\MeilisearchRag\Console\Commands\EnsureIndexCommand;
 use Performing\MeilisearchRag\Commands\KnowledgeDocumentDeleteCommand;
 use Performing\MeilisearchRag\Commands\KnowledgeDocumentReindexCommand;
 use Performing\MeilisearchRag\Commands\KnowledgeDocumentStoreCommand;
@@ -33,6 +34,12 @@ final class MeilisearchRagServiceProvider extends ServiceProvider
             KnowledgeDocumentUpdateCommand::class => KnowledgeDocumentUpdateHandler::class,
             KnowledgeTextStoreCommand::class => KnowledgeTextStoreHandler::class,
         ]);
+
+        if ($this->app->runningInConsole()) {
+            $this->commands([
+                EnsureIndexCommand::class,
+            ]);
+        }
 
         $this->publishes([
             __DIR__ . '/../config/meilisearch-rag.php' => config_path('meilisearch-rag.php'),

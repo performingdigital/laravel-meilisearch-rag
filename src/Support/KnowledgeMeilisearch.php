@@ -39,6 +39,24 @@ final class KnowledgeMeilisearch
         }
     }
 
+    public function ensureEmbedder(?string $indexName = null, ?string $embedder = null, ?int $dimensions = null): void
+    {
+        $index = $this->index($indexName);
+
+        $task = $index->updateSettings([
+            'embedders' => [
+                $embedder ?? $this->embedder() => [
+                    'source' => 'userProvided',
+                    'dimensions' => $dimensions ?? (int) KnowledgeConfig::get('embedding_dimensions', 1536),
+                ],
+            ],
+        ]);
+
+        if (isset($task['taskUid'])) {
+            $index->waitForTask($task['taskUid'], 10000, 100);
+        }
+    }
+
     /**
      * @param  array<int, string>  $chunks
      * @param  array<int, array<float>>  $embeddings
@@ -108,9 +126,9 @@ final class KnowledgeMeilisearch
             ->all();
     }
 
-    private function index(): Indexes
+    private function index(?string $indexName = null): Indexes
     {
-        return $this->client()->index((string) KnowledgeConfig::get('index', 'knowledge_chunks'));
+        return $this->client()->index($indexName ?? (string) KnowledgeConfig::get('index', 'knowledge_chunks'));
     }
 
     private function embedder(): string
