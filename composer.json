@@ -5,12 +5,12 @@
     "license": "MIT",
     "require": {
         "php": "^8.5",
-        "illuminate/support": "^12.0",
-        "illuminate/database": "^12.0",
-        "illuminate/queue": "^12.0",
-        "laravel/ai": "^0.8.1",
+        "illuminate/support": "^12.0|^13.0",
+        "illuminate/database": "^12.0|^13.0",
+        "illuminate/queue": "^12.0|^13.0",
+        "laravel/ai": "^0.8.1|^1.0",
         "meilisearch/meilisearch-php": "^1.4",
-        "performing/laravel-command-bus": "^3.0",
+        "performing/laravel-command-bus": "^3.0|^4.0",
         "plank/laravel-mediable": "^6.1",
         "spatie/laravel-data": "^4.1",
         "spatie/laravel-typescript-transformer": "^2.4"
